@@ -4,6 +4,6 @@
 **WIP**
 
 TODO:
-Horizontal healthbar info
-In-game customization info
+Horizontal healthbar info  
+In-game customization info  
 Optimization techniques (minmode elements, vtf optimizations, multi-vmt vtfs, element removal, animation nullification)
