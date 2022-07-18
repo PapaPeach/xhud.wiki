@@ -1,6 +1,6 @@
 # Installation instructions
 1. **Close TF2.**
-2. **Download Hud from GitHub.** This is done by selecting the green "Code" dropdown menu in the upper right of the Xhud GitHub page (not this wiki).
+2. **Download Hud from GitHub.** This is done by selecting the green "Code" dropdown menu in the upper right of the Xhud GitHub page (not this wiki).  
 Alternatively, here's a link: **[Download](https://github.com/PapaPeach/xhud/archive/refs/heads/development.zip)**
 3. **Open the downloaded .zip file and copy the `xhud-suffix` folder.**
 4. **Paste the folder into your TF2 `custom` folder.** This is usually located at: `C:\SteamLibrary\steamapps\common\Team Fortress 2\tf\custom`.  
