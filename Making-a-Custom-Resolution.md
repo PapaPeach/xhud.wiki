@@ -1,6 +1,7 @@
 # How to Make a Custom Resolution
 1. **Navigate to `xhud_suffix\resolutions\SELECT FROM HERE\make_your_own`.** There, you will find the four files you need to edit.
 2. **Open `hudplayerhealth.res` to edit.** I recommend using **Notepad++** or some other kind of text editor more advanced than basic Notepad, but that will work.  
+### hudplayerhealth.res
 3. **Once you open `hudplayerhealth.res`, on the **most** indented line you will see a rather long math equation, copy the right of the equation and paste it into [Wolfram|Alpha](https://www.wolframalpha.com/).**  
 Here is the equation: `(182-(31/320)*(1920-WIDTH))*((16/9)/(WIDTH/HEIGHT))`
 4. **Replace `WIDTH` and `HEIGHT` with the width of your monitor resolution and the height of your monitor resolution (or the resolution you play TF2 at) then submit the equation to be solved.** For example: if my monitor resolution was 1600x900, I would edit my equation to look like:  
@@ -12,5 +13,12 @@ I recommend keeping reopening hudplayerhealth.res once moved, or keeping it easi
 7. **Create an offline server to test in by opening console and typing `map itemtest`.**
 8. **Once in the map, join either team and select any class.** I recommend soldier because he has a health value that is a nice number, but it doesn't matter.
 9. **enter into console `sv_cheats 1` then subtract 1 from your current health (let's assume soldier) then enter into console `hurtme 199`, this will take you to 1hp.**
-10. **If your health bar is empty add 1 to the value in hudplayerhealth.res until it no longer shows as empty, then go back 1.vIf it shows a sliver, subtract 1 until the health bar is empty.** Now if you resupply your health bar should be full.  
-Remember this value, as it is used as a shortcut for the next couple equations.
+10. **If your health bar is empty add 1 to the value in hudplayerhealth.res until it no longer shows as empty, then go back 1. If it shows a sliver, subtract 1 until the health bar is empty.** Now if you resupply your health bar should be full. Remember the final value, as it is used as a shortcut for the next couple equations. 
+A helpful tip is that if you apply the "Dev Mode" customization, you can use the console command `hud_reloadscheme` to skip having to restart the game between edits (but you should disable this customization to protect other customizations once you are done editing)   
+### spectatortournament.res
+11. **Open the `spectatortournament.res` file and repeat steps 3 and 4, adding the value from hudplayerhealth.res where instructed.** Continuing the example of 1600x900 resolution, the equation would look like:  
+`151*(151/81)` note the second 151 in the parenthesis is coincidence.  
+12. **Repeat steps 5 through 7 (6 should already be done).**
+13. **Now join red team and select any class, then once the "Waiting For Players" time ends, enter `sv_cheats 1; noclip` into console. Then fly in the direction of the bendy-hallway, through the wall, into the white-grid-patterned (dev texture) room.**
+14. **Once in the dev textured room, enter `tf_bot_add 24; mp_tournament 1` into console. Then join spectator.** You should now see health bars for both teams on the left of the screen.
+15. **You should see buffed players' health bars filled with white whenever they are fully buffed. If there is empty space at full buff, increase the value in spectatortournament.res until they are full. If they are overfilled decrease the value in spectatortournament.res.** You can use `hud_reloadscheme` to avoid having to restart TF2 every edit, though buff-bars will disappear until they are reset (usually after ~30 seconds medics will cycle through their targets and reset buffs).
