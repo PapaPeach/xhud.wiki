@@ -1,0 +1,22 @@
+# Frequently Asked Questions
+Please check to see if your question is answered by any of these responses before seeking assistance.
+
+## How do I install Xhud?
+Click **[here](https://github.com/PapaPeach/xhud/wiki/How-To-Install)** to be redirected to the "How To Install" page.
+
+## Why is there a black box with red text blocking the "Find a Game" button?
+The red text explains that you do not have a resolution selected. To get rid of that, reread the **[installation instructions](https://github.com/PapaPeach/xhud/wiki/How-To-Install)**.
+
+## My resolution is not an option, what do I do?
+Link to "How to make a custom resolution"
+
+## Why don't you support more resolutions?
+Xhud currently supports the 13 most popular resolutions, accounting for **[96.52% of reporting Steam users](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam)**. There is also a template with the equations to create your own custom resolution, if you would like. I had to draw the line somewhere, and this seemed like a very generous place to do so.
+
+## Why do my customizations reset when I restart the game?
+Most likely because you did not press "Save Settings" after selecting them.
+There is a small chance that another mod in your `custom` folder is preventing the settings from being applied when the game runs, try removing everything from `custom` **except** Xhud.
+
+## Does/will Xhud support Linux and/or Mac?
+No, it does not. It is not currently planned to support Linux or Mac, but it is not strictly off the table.
+
