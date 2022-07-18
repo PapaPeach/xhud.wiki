@@ -7,7 +7,8 @@ If you are looking for new user resources, here are some links to get you starte
 * **[Frequently Asked Questions](https://github.com/PapaPeach/xhud/wiki/Frequently-Asked-Questions)**
 
 ## About
-Xhud is a TF2 UI modification developed by Peaches, initially intended to be made using insight from scientific surveys to optimize the user interface for the psychological maximum performance from the user in a competitive setting. Back then the title of the Hud was UXhud, "UX" being the colloquial name for the subset of front end engineers concerned with optimizing User eXperience.  
+Xhud is a TF2 UI modification developed by Peaches, initially intended to be made using insight from scientific surveys to optimize the user interface for the psychological maximum performance from the user in a competitive setting. Back then the title of the Hud was UXhud, "UX" being the colloquial name for the subset of front end engineers concerned with optimizing User eXperience.
+ 
 Since realizing the scientific impossibilities in that goal, the "U" was dropped from the beginning of "Xhud" as the design direction shifted to where it remains today:  
 **To serve as an environment for me to develop innovative ideas and techniques into a final product that streamlines useful information for experienced players.**
 
