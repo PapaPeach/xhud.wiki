@@ -11,7 +11,7 @@ Xhud is a TF2 UI modification developed by Peaches, initially intended to be mad
 Since realizing the scientific impossibilities in that goal, the "U" was dropped from the beginning of "Xhud" as the design direction shifted to where it remains today:  
 **To serve as an environment for me to develop innovative ideas and techniques into a final product that streamlines useful information for experienced players.**
 
-Additionally, archiving these new techniques into a public and easily accessible place for the Hud development community, has always been a priority. As such, using the information from this wiki and reverse engineering of their application in Xhud is encouraged, though proper accreditation is appreciated.
+Additionally, archiving these new techniques into a public and easily accessible place for the Hud development community has always been a priority; as such, using the information from this wiki and reverse engineering of their application in Xhud is encouraged, though proper accreditation is greatly appreciated.
 
 TODO:
 Horizontal healthbar info  
