@@ -29,11 +29,20 @@ A helpful tip is that if you apply the "Dev Mode" customization, you can use the
 You can use `hud_reloadscheme` to avoid having to restart TF2 every edit, though buff-bars will disappear until they are reset (usually after ~30 seconds medics will cycle through their targets and reset buffs).  
 **Do not close out of the map once figuring out this value, as you'll be working in the same environment for targetid.res.**
 
-## targetid.res
+### targetid.res
 16. **Open the `targetid.res` file and repeat steps 3 and 4, adding the value from hudplayerhealth.res where instructed.** Continuing the example of 1600x900 resolution, the equation would look like:  
 `151*(14/81)`  
-17. **Cycle through spectate targets to someone who is being buffed.** It is fine if they are not being healed continuously, just as long as they reach full buff repeatedly.
-18. **You should see buffed player's health bars filled with blue whenever they are fully buffed. If there is empty space, increase the value in targetid.res. If they are overfilled, reduce the value in targetid.res.**
+17. **Repeat step 5 and save your file.**
+18. **Cycle through spectate targets to someone who is being buffed.** It is fine if they are not being healed continuously, just as long as they reach full buff repeatedly.
+19. **You should see buffed player's health bars filled with blue whenever they are fully buffed. If there is empty space, increase the value in targetid.res. If they are overfilled, reduce the value in targetid.res.**
 As with previous files, you can use `hud_reloadscheme` to avoid having to restart TF2 every edit.  
 **You may close out of TF2, as edits matchmakingdashboard.res do NOT get to avoid restarting TF2.**
+
 ### matchmakingdashboard.res
+20. **Open the `matchmakingdashboard.res` file.**  
+21. **As noted in the file, there is no formula to get a close estimate for the value needed, you will need to guess and check I recommend first focusing on getting the button to appear on the screen, you can either start with some of the recommended guidelines, or add/subtract 200 until you see the button.** The aforementioned guidelines:  
+> 5:4 estimate  
+> 4:3 estimate  
+> 16:10 estimate  
+> 16:9 estimate  
+> 21:9 estimate  
