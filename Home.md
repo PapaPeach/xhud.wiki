@@ -1,5 +1,4 @@
-# Xhud Wiki **WIP**
-Welcome to the Xhud Wiki!  
+# Welcome to the Xhud Wiki!  
 If you are looking for new user resources, here are some links to get you started:
 * **[How to Install Xhud](https://github.com/PapaPeach/xhud/wiki/How-To-Install)**
 * **How to Customize Xhud**
