@@ -17,3 +17,6 @@ For comparison: Xhud's materials folder is ~3.5MB, Xhud's total size is ~5MB. Wi
   
 ## Animation-State Customizations
 ## Eliminating Unused Parameters
+# Unused VMT Parameters
+[$ignorez](https://developer.valvesoftware.com/wiki/$ignorez) - Disabled in TF2 to fix a texture exploit that created wallhacks.
+[%keywords](https://developer.valvesoftware.com/wiki/%25keywords) - Used in Hammer map editor, not custom Huds.
