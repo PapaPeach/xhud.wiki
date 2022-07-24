@@ -13,3 +13,9 @@ A major development of Xhud is the implementation of an in-game customization me
 * Cannot effect menus and other out of game elements. By definition we are limited to what animations can manipulate.
 * Animating elements that are manipulated by other animations requires special consideration.
 * The file that settings are saved to (we'll get into that) has a maximum size of 1 MB.
+* Customizations require `sv_cheats 1`, which can be done on the main menu without issue. This is hardly a limitation since #base requires more obtrusive measures...
+
+### Mitigation Measures:
+* Hopefully this wiki helps with the learning curve.
+* `hud_reloadscheme` can be aliased over and handled with a alternative reload command, such as **[this functionally identical/superior reload](https://www.teamfortress.tv/61666/quick-er-hud-reload)**. You can also add your trigger to load customizations after executing this command, though you will likely want to limit this to main menu execution.
+* A little bit of thought can overcome most cross-animation issues, generally as long as you are using two different animation types (eg. SetVisible+FGcolor | SetVisible+SetPos | etc). I have yet to actually be limited by this, though it is imaginable.
