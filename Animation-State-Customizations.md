@@ -17,5 +17,6 @@ A major development of Xhud is the implementation of an in-game customization me
 
 ### Mitigation Measures:
 * Hopefully this wiki helps with the learning curve.
-* `hud_reloadscheme` can be aliased over and handled with a alternative reload command, such as **[this functionally identical/superior reload](https://www.teamfortress.tv/61666/quick-er-hud-reload)**. You can also add your trigger to load customizations after executing this command, though you will likely want to limit this to main menu execution.
+* `hud_reloadscheme` can be aliased over to prevent accidental executions and handled with a alternative reload command, such as **[this functionally identical reload](https://www.teamfortress.tv/61666/quick-er-hud-reload)** or `toggle mat_aaquality`. You can also add your trigger to load customizations after executing this command, though you will likely want to limit this to main menu due to the sv_cheats requisite.
 * A little bit of thought can overcome most cross-animation issues, generally as long as you are using two different animation types (eg. SetVisible+FGcolor | SetVisible+SetPos | etc). I have yet to actually be limited by this, though it is imaginable.
+* I've taken many steps to optimize the saving of settings, to the point where realistic estimates of how long it would take to fill the 1 MB file limit is around 7.5 years. So simply plan on pushing an update that changes the save file name every couple years.
