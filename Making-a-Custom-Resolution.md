@@ -21,7 +21,7 @@ A helpful tip is that if you apply the "Dev Mode" customization, you can use the
 
 ### spectatortournament.res
 11. **Open the `spectatortournament.res` file and repeat steps 3 and 4, adding the value from hudplayerhealth.res where instructed.** Continuing the example of 1600x900 resolution, the equation would look like:  
-`151*(151/81)` note the second 151 in the parenthesis is coincidence.  
+`151*(151/81)` the first "151" comes from hudplayerhealth.res, the second is part of the equation.  
 12. **Repeat steps 5 through 7 (6 should already be done).**
 13. **Now join red team and select any class, then once the "Waiting For Players" time ends, enter `sv_cheats 1; noclip` into console. Then fly in the direction of the bendy-hallway, through the wall, into the white-grid-patterned (dev texture) room.**
 14. **Once in the dev textured room, enter `tf_bot_add 24; mp_tournament 1` into console. Then join spectator.** You should now see health bars for both teams on the left of the screen.
@@ -31,7 +31,7 @@ You can use `hud_reloadscheme` to avoid having to restart TF2 every edit, though
 
 ### targetid.res
 16. **Open the `targetid.res` file and repeat steps 3 and 4, adding the value from hudplayerhealth.res where instructed.** Continuing the example of 1600x900 resolution, the equation would look like:  
-`151*(14/81)`  
+`151*(14/81)` where "151" is from hudplayerhealth.res.  
 17. **Repeat step 5 and save your file.**
 18. **Cycle through spectate targets to someone who is being buffed.** It is fine if they are not being healed continuously, just as long as they reach full buff repeatedly.
 19. **You should see buffed player's health bars filled with blue whenever they are fully buffed. If there is empty space, increase the value in targetid.res. If they are overfilled, reduce the value in targetid.res.**
@@ -41,8 +41,10 @@ As with previous files, you can use `hud_reloadscheme` to avoid having to restar
 ### matchmakingdashboard.res
 20. **Open the `matchmakingdashboard.res` file.**  
 21. **As noted in the file, there is no formula to get a close estimate for the value needed, you will need to guess and check I recommend first focusing on getting the button to appear on the screen, you can either start with some of the recommended guidelines, or add/subtract 200 until you see the button.** The aforementioned guidelines:  
-> 5:4 estimate  
-> 4:3 estimate  
-> 16:10 estimate  
-> 16:9 estimate  
-> 21:9 estimate  
+5:4 `r-410`  
+4:3 `r-440`  
+16:10 `r-570`  
+16:9 `r-665`  
+21:9 `TBD`  
+
+### You are now down, some values may need to be reevaluated and shifted 1-2 pixels after playing a few live games.
