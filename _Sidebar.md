@@ -5,8 +5,8 @@
 * **[Frequently Asked Questions](https://github.com/PapaPeach/xhud/wiki/Frequently-Asked-Questions)**
 ## Tech Documentation
 * **Horizontal/Custom Health Bars**
-* **Animation-State Customization Options**
+* **[Animation-State Customizations](https://github.com/PapaPeach/xhud/wiki/Animation-State-Customizations)**
 ## Optimization Documentation
-* **[Game/FPS Optimization](https://github.com/PapaPeach/xhud/wiki/Game-Optimization)**
+* **[FPS Optimization](https://github.com/PapaPeach/xhud/wiki/Game-Optimization)**
 * **[File Size Optimization](https://github.com/PapaPeach/xhud/wiki/File-Size-Optimization)**
 * **[Load Time Optimization](https://github.com/PapaPeach/xhud/wiki/Load-Time-Optimization)**
