@@ -1,6 +1,6 @@
 # Xhud Wiki
 * **[How To Install](https://github.com/PapaPeach/xhud/wiki/How-To-Install)**
-* **[Customizations](https://github.com/PapaPeach/xhud/wiki/Customizations)**
+* **[How To Customize Xhud](https://github.com/PapaPeach/xhud/wiki/Customizations)**
 * **[Making a Custom Resolution](https://github.com/PapaPeach/xhud/wiki/Making-a-Custom-Resolution)**
 * **[Frequently Asked Questions](https://github.com/PapaPeach/xhud/wiki/Frequently-Asked-Questions)**
 
