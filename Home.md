@@ -1,7 +1,7 @@
 # Welcome to the Xhud Wiki!  
 If you are looking for new user resources, here are some links to get you started:
 * **[How to Install Xhud](https://github.com/PapaPeach/xhud/wiki/How-To-Install)**
-* **How to Customize Xhud**
+* **[How to Customize Xhud](https://github.com/PapaPeach/xhud/wiki/Customizations)**
 * **[How to Create Your Own Resolution Option](https://github.com/PapaPeach/xhud/wiki/Making-a-Custom-Resolution)**
 * **[Frequently Asked Questions](https://github.com/PapaPeach/xhud/wiki/Frequently-Asked-Questions)**
 
@@ -15,5 +15,4 @@ Additionally, archiving these new techniques into a public and easily accessible
 
 TODO:
 Horizontal healthbar info  
-In-game customization info  
 Optimization techniques (minmode elements, vtf optimizations, multi-vmt vtfs, element removal, animation nullification)
