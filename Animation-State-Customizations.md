@@ -63,6 +63,7 @@ These aliases are stored in a console log file, which has a maximum file size of
 The reason we use `x_chatpos` as a middleman and don't directly tie these settings to customization options, is because we cannot clear the console log files, so we will run all the aliases stored in that file every time we call it, which would be substantially more resource intensive if it executed a bunch of animations instead of simply reassigning aliases.
 ***
 **5.** **xhud.cfg** lastly calls the command `exec xhud_load.cfg` which is responsible for loading saved settings. Before explaining how settings are loaded, I'd like to explain how settings are saved instead, as I think that will end up filling in some information gaps.
+***
 
 ## Saving Customizations
 **6.** Before we actually save what settings are selected, we mark what customizations have been changed by using the menu bottoms themselves to assign the `x_chatpos_dump` commands. The relevant menu button commands look like:
@@ -95,5 +96,6 @@ This file actually writes the applied settings to the console log file by firstl
 Then we define the log file we want to write these commands in, in this case: "**xhud_customizations.txt**"  
 Next we call the `x_chatpos_dump` alias, which prints whatever setting the user selected (`cpu`, `cpl`, or blank if nothing was selected but the user saved anyway). This is why in step 2 we nullified these aliases, as we do not want "unknown command" errors being written into the log file.  
 Finally, we stop writing to any console log file, so that no other commands make it into our log file.
+***
 
 ## Loading Customizations
