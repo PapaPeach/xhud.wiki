@@ -62,7 +62,7 @@ alias cpl "alias x_chatpos lowerchat"
 These aliases are stored in a console log file, which has a maximum file size of 1 MB before it will stop working, which is why the aliases are as short as possible, at just 3 characters. These are also very important as they are responsible for reassigning the `x_chatpos` alias to the command to the desired customization option.  
 The reason we use `x_chatpos` as a middleman and don't directly tie these settings to customization options, is because we cannot clear the console log files, so we will run all the aliases stored in that file every time we call it, which would be substantially more resource intensive if it executed a bunch of animations instead of simply reassigning aliases.
 ***
-**5.** **xhud.cfg** lastly calls the command `exec xhud_load.cfg` which is responsible for loading saved settings. Before explaining how settings are loaded, I'd like to explain how settings are saved instead, as I think that will end up filling in some information gaps.
+**5.** **xhud.cfg** lastly calls the commands: `exec xhud_customizations.txt` and `exec xhud_load` which are responsible for loading saved settings. Before explaining how settings are loaded, I'd like to explain how settings are saved instead, as I think that will end up filling in some information gaps.
 ***
 
 ## Saving Customizations
