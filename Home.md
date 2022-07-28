@@ -2,7 +2,7 @@
 If you are looking for new user resources, here are some links to get you started:
 * **[How to Install Xhud](https://github.com/PapaPeach/xhud/wiki/How-To-Install)**
 * **How to Customize Xhud**
-* **How to Create Your Own Resolution Option**
+* **[How to Create Your Own Resolution Option](https://github.com/PapaPeach/xhud/wiki/Making-a-Custom-Resolution)**
 * **[Frequently Asked Questions](https://github.com/PapaPeach/xhud/wiki/Frequently-Asked-Questions)**
 
 ## About
