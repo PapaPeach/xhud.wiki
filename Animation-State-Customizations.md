@@ -1,5 +1,5 @@
 # Using Animation-States for In-Game Customizations
-A major development of Xhud is the implementation of an in-game customization menu, with very similar options to the more traditional / clunky #base customizations. This is accomplished by using the `testhudanim` command to call custom animations that manipulated the desired HUD elements to the desired state. Animation-state customization holds a few advantages and limitations compared to the traditional #base method, I'll discuss those and mitigation factors now to help you decide if this is something you should consider implementing.
+A major development of Xhud is the implementation of an in-game customization menu, with very similar options to the more traditional / clunky #base customizations. This is accomplished by using the `testhudanim` command to call custom animations that manipulate the desired HUD elements to the customized state. Animation-state customization holds a few advantages and limitations compared to the traditional #base method, I'll discuss those and mitigation factors now to help you decide if this is something you should consider implementing.
 
 ### Benefits Of Animation-State Customization:
 * More intuitive customization for the user.
@@ -20,3 +20,47 @@ A major development of Xhud is the implementation of an in-game customization me
 * `hud_reloadscheme` can be aliased over to prevent accidental executions and handled with a alternative reload command, such as **[this functionally identical reload](https://www.teamfortress.tv/61666/quick-er-hud-reload)** or `toggle mat_aaquality`. You can also add your trigger to load customizations after executing this command, though you will likely want to limit this to main menu due to the sv_cheats requisite.
 * A little bit of thought can overcome most cross-animation issues, generally as long as you are using two different animation types (eg. SetVisible+FGcolor | SetVisible+SetPos | etc). I have yet to actually be limited by this, though it is imaginable.
 * I've taken many steps to optimize the saving of settings, to the point where realistic estimates of how long it would take to fill the 1 MB file limit is around 7.5 years. So simply plan on pushing an update that changes the save file name every couple years.
+
+# Technical Details
+How the animations manipulate elements is fairly simple and does not really require any trickery, the complexity in animation-state customizations comes from the saving and loading of customization settings, in such a way as to create an experience of persistent customizations for the user.  
+## Setting Up Customizations
+**1.** Firstly, I run a .cfg file at launch to apply the essential settings. I do this by adding `exec xhud.cfg` to **valve.rc**. I decided to run my commands after the execution of the user's autoexec, so that if I don't have any conflicts with user config settings and can override settings if needed.
+***
+**2.** As mentioned, we run `xhud.cfg`, which assigns creates a few blank or nullified aliases.
+```
+alias x_chatpos ""
+
+alias x_chatpos_dump ""
+```
+The purpose of these commands is more clear in later stages, but to briefly lay out the terminology for what they do:  
+The alias `x_chatpos` is written over to contain a command for what customization is selected, so that when it is called at a later stage, we only run the commands that we want to run.  
+The alias `x_chatpos_dump` is assigned by the buttons in our customization menu and is responsible for writing the selected settings to a console log file.  
+The reason we nullify these aliases immediately so that when we save and load customizations by calling these aliases, if nothing has been assigned to these, they are registered as entirely blank as opposed to throwing "unknown command" errors into our saves/loads.
+***
+**3.** Next we assign the aliases for actually triggering the animations that apply our relevant customizations:
+```
+alias upperchat "testhudanim UpperChat; echo upper left chat loaded"
+alias lowerchat "testhudanim LowerChat; echo lower left chat loaded"
+```
+If executed, these aliases use the `testhudanim` command to trigger the respective HUD animation events, which look like:
+```
+event UpperChat
+{
+  Animate HudChat    ypos   25    Linear 0.0 0.1
+}
+event LowerChat
+{
+  Animate HudChat    ypos   r210    Linear 0.0 0.1
+}
+```
+***
+**4.** The last aliases defined in **xhud.cfg** are very important to the whole process, as they are responsible for the nonvolatile storage of the customizations.
+```
+alias cpu "alias x_chatpos upperchat"
+alias cpl "alias x_chatpos lowerchat"
+```
+These aliases are stored in a console log file, which has a maximum file size of 1 MB before it will stop working, which is why the aliases are as short as possible, at just 3 characters. These are also very important as they are responsible for reassigning the `x_chatpos` alias to the command to the desired customization option.  
+The reason we use `x_chatpos` as a middleman and don't directly tie these settings to customization options, is because we cannot clear the console log files, so we will run all the aliases stored in that file every time we call it, which would be substantially more resource intensive if it executed a bunch of animations instead of simply reassigning aliases.
+***
+**5.** **xhud.cfg** lastly calls the command `exec xhud_load.cfg` which is responsible for loading saved settings. Before explaining how settings are loaded, I'd like to explain how settings are saved instead, as I think that will end up filling in some information gaps.
+## Saving Customizations
