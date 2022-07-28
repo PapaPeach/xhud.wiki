@@ -63,4 +63,37 @@ These aliases are stored in a console log file, which has a maximum file size of
 The reason we use `x_chatpos` as a middleman and don't directly tie these settings to customization options, is because we cannot clear the console log files, so we will run all the aliases stored in that file every time we call it, which would be substantially more resource intensive if it executed a bunch of animations instead of simply reassigning aliases.
 ***
 **5.** **xhud.cfg** lastly calls the command `exec xhud_load.cfg` which is responsible for loading saved settings. Before explaining how settings are loaded, I'd like to explain how settings are saved instead, as I think that will end up filling in some information gaps.
+
 ## Saving Customizations
+**6.** Before we actually save what settings are selected, we mark what customizations have been changed by using the menu bottoms themselves to assign the `x_chatpos_dump` commands. The relevant menu button commands look like:
+```
+"command" "engine lowerchat; alias x_chatpos_dump echo cpl"
+```
+For the lower chat position customization, and:
+```
+"command" "engine upperchat; alias x_chatpos_dump echo cpu"
+```
+For the upper chat position customization.  
+We assign these aliases directly from the menu buttons so that only customizations that have been changed will be written to the console log file, as a means very effective of memory optimization.  
+These buttons also directly trigger the alias that applies the customization and reports it to console, since we want these changes to take place when the user selects them.
+***
+**7.** Next we have the user specify to save these settings by selecting the "Save" button on our menu for two main purposes I'll get into. But the code for the save button looks like:
+```
+"command" "engine exec xhud_save; cl_mainmenu_safemode 0"
+```
+The first reason we require the user to specify to save the settings is another form of memory optimization. Rather than automatically saving settings when they are applied or every time the game is closed, we require the manual trigger of it so that only when the user is done will it be saved and only when the user has interacted with the menu will it be saved.  
+Second, the save button closes the menu (in this case I used main menu safemode to create the menu). This is a spam-protection measure, so as to prevent someone from unintentionally spamming the button for whatever reason, as they would have to be fairly deliberate in repeatedly opening the menu and selecting save to fill the console log file any notable amount.
+***
+**8.** Once the "Save" button has been pressed, the file **xhud_save.cfg** is executed and saves the selected customizations. The code for doing this:
+```
+con_timestamp 0
+con_logfile cfg/xhud_customizations.txt
+x_chatpos_dump
+con_logfile ""
+```
+This file actually writes the applied settings to the console log file by firstly ensuring that there are no timestamps that would fill the file needlessly and create issues when loading the file, done via the command `con_timestamp 0`.  
+Then we define the log file we want to write these commands in, in this case: "**xhud_customizations.txt**"  
+Next we call the `x_chatpos_dump` alias, which prints whatever setting the user selected (`cpu`, `cpl`, or blank if nothing was selected but the user saved anyway). This is why in step 2 we nullified these aliases, as we do not want "unknown command" errors being written into the log file.  
+Finally, we stop writing to any console log file, so that no other commands make it into our log file.
+
+## Loading Customizations
