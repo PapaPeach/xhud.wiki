@@ -99,3 +99,108 @@ Finally, we stop writing to any console log file, so that no other commands make
 ***
 
 ## Loading Customizations
+**9.** As mentioned in the section explaining **xhud.cfg**, the process of loading saved settings is done firstly by executing **xhud_customizations.txt**, which is the file we saved our applied settings to. The file, once used, may look something like this:
+```
+cpl
+cpu
+cpu
+cpl
+```
+Note the most recently saved setting is at the bottom of the file, and as such is executed last, which is important as that is what we want for the next steps in loading. In this case, though each of these lines would reassign **x_chatpos**, it would end on `alias x_chatpos lowerchat`.
+***
+**10.** Lastly, **xhud.cfg** executes **xhud_load.cfg** which looks something like:
+```
+sv_cheats 1
+
+x_chatpos
+```
+This makes sure that we can run the `testhudanim` command by setting `sv_cheats 1`, then it 'scans' for settings to load by calling the `x_chatpos` command. This alias will either execute the alias responsible for actually running the animation events to apply the customization, or will result in a blank command if nothing was selected, because we nullified the alias in step 2.
+***
+## File Overview
+Assuming our files only contain chat position customizations.
+
+### hudanimations.txt
+```
+event UpperChat
+{
+  Animate HudChat    ypos   25    Linear 0.0 0.1
+}
+event LowerChat
+{
+  Animate HudChat    ypos   r210    Linear 0.0 0.1
+}
+```
+
+### valve.rc:
+```
+exec autoexec.cfg
+exec xhud.cfg
+```
+
+### xhud.cfg:
+```
+alias x_chatpos ""
+
+alias x_chatpos_dump ""
+
+alias upperchat "testhudanim UpperChat; echo upper left chat loaded"
+alias lowerchat "testhudanim LowerChat; echo lower left chat loaded"
+
+alias cpu "alias x_chatpos upperchat"
+alias cpl "alias x_chatpos lowerchat"
+
+exec xhud_customizations.txt
+exec xhud_load
+```
+
+### xhud_customizations.txt
+```
+...
+...
+cpl
+```
+
+### xhud_load.cfg
+```
+sv_cheats 1
+
+x_chatpos
+```
+
+### mainmenuoverride.res
+```
+(Lower Chat Position Button)
+"command" "engine lowerchat; alias x_chatpos_dump echo cpl"
+
+(Upper Chat Position Button)
+"command" "engine upperchat; alias x_chatpos_dump echo cpu"
+
+(Save Button)
+"command" "engine exec xhud_save; cl_mainmenu_safemode 0"
+```
+
+### xhud_save.cfg
+```
+con_timestamp 0
+con_logfile cfg/xhud_customizations.txt
+x_chatpos_dump
+con_logfile ""
+```
+
+# Scaling
+While this whole process can seem very complicated on the scale of a singular customization choice with 2 options, the nice part about it is that it remains virtually, regardless how many options you have.  
+For example, to add 4 different custom scoreboards to my HUD customization options, I do the same thing as my 2 chat position options, except this time with 4 and with appropriate names. Scoreboard animations do require a slight modification the the animation events, requiring a seperate event for controlling the player lists and background. This is an extremely simple alteration to make and the scoreboard is the only element I have run into requiring it, but this is what that alteration looked like:
+```
+event 6v6Scoreboard
+{
+  Animate RedPlayerList     tall    101    Linear 0.0 0.1
+  Animate BluePlayerList     tall   101    Linear 0.0 0.1
+  RunEvent 6v6ScoreboardBG    0.0
+}
+event 6v6ScoreboardBG
+{
+  Animate ScoreboardMainBG    tall  144    Linear 0.0 0.1
+  Animate ScoreboardMainBG    ypos    190    Linear 0.0 0.1
+}
+```
+Then replicate that 3 more times for the 3 other options.
