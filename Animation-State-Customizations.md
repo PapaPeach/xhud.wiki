@@ -189,7 +189,8 @@ con_logfile ""
 
 # Scaling
 While this whole process can seem very complicated on the scale of a singular customization choice with 2 options, the nice part about it is that it remains virtually, regardless how many options you have.  
-For example, to add 4 different custom scoreboards to my HUD customization options, I do the same thing as my 2 chat position options, except this time with 4 and with appropriate names. Scoreboard animations do require a slight modification the the animation events, requiring a seperate event for controlling the player lists and background. This is an extremely simple alteration to make and the scoreboard is the only element I have run into requiring it, but this is what that alteration looked like:
+For example, to add 4 different custom scoreboards to my HUD customization options, I do the same thing as my 2 chat position options, except this time with 4 and with appropriate names.  
+Scoreboard animations do require a slight modification the the animation events, requiring a seperate event for controlling the player lists and background. This is an extremely simple alteration to make and the scoreboard is the only element I have run into requiring it, but this is what that alteration looked like:
 ```
 event 6v6Scoreboard
 {
