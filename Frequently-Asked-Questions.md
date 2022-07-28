@@ -8,7 +8,8 @@ Click **[here](https://github.com/PapaPeach/xhud/wiki/How-To-Install)** to be re
 The red text explains that you do not have a resolution selected. To get rid of that, reread the **[installation instructions](https://github.com/PapaPeach/xhud/wiki/How-To-Install)**.
 
 ## My resolution is not an option, what do I do?
-Link to "How to make a custom resolution"
+I would recommend rounding down to the nearest supported resolution with the same aspect ratio. This will have the side effect of making health bars display as _slightly_ more full than they should, but it will hide that better than rounding up.  
+Alternatively, you can create your own resolution override using the template located along with the other resolution options, **[click here for instructions on how to do that](https://github.com/PapaPeach/xhud/wiki/Making-a-Custom-Resolution)**. However, that can be a tedious process and may be be intimidating if you've never customized a HUD before.
 
 ## Why don't you support more resolutions?
 Xhud currently supports the 13 most popular resolutions, accounting for **[96.52% of reporting Steam users](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam)**. There is also a template with the equations to create your own custom resolution, if you would like. I had to draw the line somewhere, and this seemed like a very generous place to do so.
