@@ -205,3 +205,4 @@ event 6v6ScoreboardBG
 }
 ```
 Then replicate that 3 more times for the 3 other options.
+### [Technical Documentation Disclaimer](https://github.com/PapaPeach/xhud/wiki#technical-documentation-disclaimer)
