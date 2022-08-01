@@ -12,3 +12,4 @@ TODO
   
 ## Animation Nullification
 A recent development in the understanding of Hud optimization is animation nullification, where default animations are replaced with blank animations. This results in a performance improvement about equal to the aforementioned methods, essentially doubling what was previously thought to be possible with Hud optimizations.
+### [Technical Documentation Disclaimer](https://github.com/PapaPeach/xhud/wiki#technical-documentation-disclaimer)
