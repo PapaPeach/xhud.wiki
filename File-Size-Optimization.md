@@ -42,7 +42,7 @@ Figure out how big you want an image or material to display on the screen (consi
 So for example if I wanted my control point icons to take up 0.75x0.75 inches on the user's screen: `0.75 * 300 = 225`. So a resolution of 256x256 is adequate for my control point icons.
 
 If you want to put a bit more thought into squeezing out every bit of file size optimization possible, then you can also consider a few additional factors and try lowering resolution accordingly:
-* **Level of Detail** - A single color image has no detail and as such having any resolution beyond 1x1 is unnecessary (Note the lowest I've gotten to work is 4x4). Meanwhile, high-detail images with complex curves will unavoidably need a higher resolution.
+* **Level of Detail** - A single-color image has no detail and as such having any resolution beyond 1x1 is unnecessary (Note the lowest I've gotten to work is 4x4). Meanwhile, high-detail images with complex curves or sharp lines will need a higher resolution.
 * **Prevalence on Screen** - Human peripheral vision is incredibly poor quality, for example: if you extend your arm and focus on the tip of your thumb, only your thumbnail will be clearly in focus. As such, things that are intended to be viewed outside of your primary cone of vision, or are glanced at briefly, will generally be able to get away with lower resolutions.
 * **Contrast** - Low contrast images will hide the boundaries between pixels better, and can allow for lower resolutions. This can be low color contrast, luminance contrast, or alpha contrast.
 
