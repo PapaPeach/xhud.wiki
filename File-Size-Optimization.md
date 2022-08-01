@@ -1,19 +1,17 @@
 # File Size Optimization
 As the first point of interaction between the actual HUD and the user, file size optimization/reduction was an important consideration in the development of Xhud. As such, various techniques for reducing file size while maintaining features and quality were developed/adopted in the making of Xhud.
 
-## Reducing Custom Material Size
+# Reducing Custom Material Size
 Probably the largest source of file size bloat in custom HUDs are custom materials, which are essentially image files called upon and manipulated by the game. These include: panels, backgrounds, buttons, icons, killfeed icons, etc. and can quickly add up. 
 For example, the size of the materials folders in some common HUDs are: 
-* 26MB HypnotizeHud (30MB total)
-* 29MB BudHud (40MB total)
-* 53MB PeachHud (65MB total)
-* 84MB HexHud (90MB total)
+* **HypnotizeHud:** 26MB / 30MB total
+* **BudHud:** 29MB / 40MB total
+* **PeachHud:** 53MB / 65MB total
+* **HexHud:** 84MB / 90MB total
 
 Xhud's materials folder is ~3.5MB, Xhud's total size is ~5MB. With similar levels of custom materials as all the above, excluding HexHud's more complex reliance on custom materials (included as an outlier).
 
-### VMT Panels
-### Appropriate Pixel Density
-### Appropriate Image Compression
+## Appropriate Image Compression
 When compressing images into VTFs using VTFEdit, developers have a variety of different image formats to select from for the **Normal Format** and **Alpha Format**. Which of these is used is based on whether there is alpha (transparency) present in the source image. For details on each of the image formats and guidelines on when each should be used, check out the **[Valve Developer Community wiki entry on VTFs](https://developer.valvesoftware.com/wiki/Valve_Texture_Format)**.  
 I'll quickly run through some of the compression methods here, along with their resulting file size (using the dneg_images_v3 killfeed file as sample).
 * **Source File .png: 174 KB | .tga: 2049 KB** (I tested both and got the same results, so source file format likely doesn't matter).  
@@ -32,9 +30,28 @@ I'll quickly run through some of the compression methods here, along with their 
 * **RGBA16161616/F: 4097 KB** - HDR file, basically the opposite of compression. Useless in HUDs and takes an absurd amount of file space. Please do not use this.  
 Using the right compression method or image format for the task can reduce the size of a material with no perceivable loss in quality. For example, it would be pointless to use BGRA888 for a black and white image and would double the file size of said image. Meanwhile using DXT1 on an icon with complex transparency would result in an unusable material.  
 
-An actual example of misused image format would be the black and white killfeed icons present in many HUDs, including HypnotizeHUD, HexHUD, and PeachHUD. These all use ABGR8888 image formats and as such, the 6 killfeed files take up 13.3 MB, while the killfeed icons contained in TF2 (that these files are edit from) use DXT5 image compression and take up only 2.5 MB across 6 files.
+An actual example of misused image format would be the black and white killfeed icons present in many HUDs, including HypnotizeHud, HexHud, and PeachHud. These all use ABGR8888 image formats and as such, the 6 killfeed files take up 13.3 MB, while the killfeed icons contained in TF2 (that these files are edit from) use DXT5 image compression and take up only 2.5 MB across 6 files.
 
-## Animation-State Customizations
-## Eliminating Unused Parameters
+## Appropriate Pixel Density
+
+## VMT Panels
+
+# Animation-State Customizations
+
+# Eliminating Unused Parameters
+Removing lines of text from files isn't the most immediate way to see file size improvements, but removing 1000 instances of 10-byte lines across 100 files comes out to around 1 MB. So it can certainly add up but it is a low return on investment.
+### Removed .res controls that do almost almost nothing or literally nothing:
+* **AutoResize** - Deprecated parameter.
+* **PinCorner** - Deprecated parameter.
+* **TabPosition** - Controls the order of where something is listed in the vgui_drawtree.
+* **DullText** - "[Determines if text should be displayed in a dull manner.](https://developer.valvesoftware.com/wiki/Understanding_VGUI2_Resource_Files)"
+* **BrightText** - "[Determines if text should be displayed in a bright manner.](https://developer.valvesoftware.com/wiki/Understanding_VGUI2_Resource_Files)"
+* **Default** - Can be used on one button per screen to determine if pressing space or enter will trigger said element.
+
+### Situationally removed .res controls:
+* **xpos / ypos** - These will default to 0 if removed (most of the time), so if something was located at `xpos 0` and `ypos 0` I would opt to remove these.
+* **PaintBackgroundType** - This will default to 0 if removed (most of the time), so I would opt to remove this preferentially.
+* **Entire elements** - Sometimes entire elements can be deleted instead of resorting to moving them out of the render area. This can also help reduce the number of things the game needs to load and can help with load times or stutters on particular screens.
+
 ### Unused VMT Parameters
 * **[%keywords](https://developer.valvesoftware.com/wiki/%25keywords)** - Used to help with finding map materials in Hammer map editor, not custom HUDs.
