@@ -21,7 +21,7 @@ I'll quickly run through some of the compression methods here, along with their 
 * **DXT5: 513 KB** This is a good general-purpose format, it has good compression and supports 8-bit alpha so transparent parts of images are fully supported.
 * **DXT3: 513 KB** I was interested in this as an alternative to DXT5 as it boasts the same compression but with 4-bit alpha, so it could be more efficient. However, that does not seem to be the case, so just follow the VDC guidelines and use DXT5 instead.
 * **DXT1: 257 KB** Same compression as DXT5, but no alpha. It is a good choice for TOTALLY non-transparent images, and is the Normal Format default for this reason.
-* **DXT1_ONEBITALPHA: 257 KB** Similar to DXT1, accept it has a binary alpha channel. Useful if you don't use the entire canvas for your image but have a fully opaque image. Honestly an under-utilized compression method.
+* **DXT1_ONEBITALPHA: 257 KB** Similar to DXT1, accept it has a binary alpha channel. Useful if you don't use the entire canvas for your image but have a fully opaque image; if you do have translucent parts of your image you may get strange results. Honestly an under-utilized compression method.
 * **BGRA8888 / ABGR8888: 2049 KB** In HUDs these two are interchangeable and both result in uncompressed file with 8-bit alpha. This could be desirable for extremely high quality images with full transparency, though I don't know of a real case of this being practical.
   
 ## Animation-State Customizations
