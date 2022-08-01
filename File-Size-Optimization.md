@@ -67,3 +67,4 @@ Removing lines of text from files isn't the most immediate way to see file size 
 
 ### Unused VMT Parameters
 * **[%keywords](https://developer.valvesoftware.com/wiki/%25keywords)** - Used to help with finding map materials in Hammer map editor, not custom HUDs.
+### [Technical Documentation Disclaimer](https://github.com/PapaPeach/xhud/wiki#technical-documentation-disclaimer)
