@@ -14,7 +14,7 @@ Xhud's materials folder is ~3.5MB, Xhud's total size is ~5MB. With similar level
 ### VMT Panels
 ### Appropriate Pixel Density
 ### Appropriate Image Compression
-When compressing images into VTFs using VTFEdit, developers have a variety of different compression formats to select from for the **Normal Format** and **Alpha Format**. Which of these is used is based on whether there is alpha (transparency) present in the source image. For details on each of the compression formats and guidelines on when each should be used, check out the **[Valve Developer Community wiki entry on VTFs](https://developer.valvesoftware.com/wiki/Valve_Texture_Format)**.  
+When compressing images into VTFs using VTFEdit, developers have a variety of different image formats to select from for the **Normal Format** and **Alpha Format**. Which of these is used is based on whether there is alpha (transparency) present in the source image. For details on each of the image formats and guidelines on when each should be used, check out the **[Valve Developer Community wiki entry on VTFs](https://developer.valvesoftware.com/wiki/Valve_Texture_Format)**.  
 I'll quickly run through some of the compression methods here, along with their resulting file size (using the dneg_images_v3 killfeed file as sample).
 * **Source File .png: 174 KB | .tga: 2049 KB** (I tested both and got the same results, so source file format likely doesn't matter).  
 .png is a lossless compression format and .tga is an uncompressed image format. There should be no quality difference between these, but sourcing from an uncompressed image is probably better practice, though I personally just use .png.
@@ -29,7 +29,10 @@ I'll quickly run through some of the compression methods here, along with their 
 * **BGR565: 1025 KB** - Uncompressed file with no alpha channel, interestingly allocates 5-bits to red and blue channels (32 steps) and 6-bits to green (64 steps). Could be useful for high detail nature-themed menu backgrounds, where green color depth is more prevalent. This sounds really strange, but it is actually conceptually similar to the distribution of color receptors in human eyes, though eyes have a higher "bit" count.
 * **I88: 1025 KB** - Grayscale uncompressed file with 8-bit alpha. Useful if quality and transparency are really important but an image is black and white.
 * **I8: 512 KB** - Grayscale uncompressed file with no alpha. Useful for high quality opaque images, maybe like a black and white menu background.
-* **RGBA16161616/F: 4097 KB** - HDR file, basically the opposite of compression. Useless in HUDs and takes an absurd amount of file space. Please do not use this. 
+* **RGBA16161616/F: 4097 KB** - HDR file, basically the opposite of compression. Useless in HUDs and takes an absurd amount of file space. Please do not use this.  
+Using the right compression method or image format for the task can reduce the size of a material with no perceivable loss in quality. For example, it would be pointless to use BGRA888 for a black and white image and would double the file size of said image. Meanwhile using DXT1 on an icon with complex transparency would result in an unusable material.  
+
+An actual example of misused image format would be the black and white killfeed icons present in many HUDs, including HypnotizeHUD, HexHUD, and PeachHUD. These all use ABGR8888 image formats and as such, the 6 killfeed files take up 13.3 MB, while the killfeed icons contained in TF2 (that these files are edit from) use DXT5 image compression and take up only 2.5 MB across 6 files.
 
 ## Animation-State Customizations
 ## Eliminating Unused Parameters
