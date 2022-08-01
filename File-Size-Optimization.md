@@ -33,6 +33,18 @@ Using the right compression method or image format for the task can reduce the s
 An actual example of misused image format would be the black and white killfeed icons present in many HUDs, including HypnotizeHud, HexHud, and PeachHud. These all use ABGR8888 image formats and as such, the 6 killfeed files take up 13.3 MB, while the killfeed icons contained in TF2 (that these files are edit from) use DXT5 image compression and take up only 2.5 MB across 6 files.
 
 ## Appropriate Pixel Density
+Pixel density is essentially a combination of the resolution a material is, as well as how big it is displayed. This is important because at a certain point increasing pixel density becomes useless. Trying to determine where to draw the line for this can lead to some deep rabbit holes, so here is the conclusion that I have come to based off various sources:
+
+Most famously, Steve Jobs stated that the human eye is not able to perceive greater than 300 pixels per inch (PPI) when the screen is viewed from 10-12 inches away. This a fairly substantial over-simplification, but consider that the minimum recommended viewing distance for computer monitors is 20 inches, and that if it is good enough for Apple, it is probably good enough for HUD developers. Another thing to consider is that going beyond the pixel density of the screen the user is viewing on isn't wildly beneficial. An 8K-resolution monitor has a pixel density of ~366 PPI. So once again, **300 PPI +/- 100 PPI should be more than adequate for HUD developers**.
+
+### To actually implement this is fairly simple: 
+Figure out how big you want an image or material to display on the screen (consider 27 inch monitors and larger), then multiply that by 300 and round to the nearest power of 2, and that is the resolution of your image.  
+So for example if I wanted my control point icons to take up 0.75x0.75 inches on the user's screen: `0.75 * 300 = 225`. So a resolution of 256x256 is adequate for my control point icons.
+
+If you want to put a bit more thought into squeezing out every bit of file size optimization possible, then you can also consider a few additional factors and try lowering resolution accordingly:
+* **Level of Detail** - A single color image has no detail and as such having any resolution beyond 1x1 is unnecessary (Note the lowest I've gotten to work is 4x4). Meanwhile, high-detail images with complex curves will unavoidably need a higher resolution.
+* **Prevalence on Screen** - Human peripheral vision is incredibly poor quality, for example: if you extend your arm and focus on the tip of your thumb, only your thumbnail will be clearly in focus. As such, things that are intended to be viewed outside of your primary cone of vision, or are glanced at briefly, will generally be able to get away with lower resolutions.
+* **Contrast** - Low contrast images will hide the boundaries between pixels better, and can allow for lower resolutions. This can be low color contrast, luminance contrast, or alpha contrast.
 
 ## VMT Panels
 
