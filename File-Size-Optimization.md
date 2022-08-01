@@ -16,14 +16,21 @@ Xhud's materials folder is ~3.5MB, Xhud's total size is ~5MB. With similar level
 ### Appropriate Image Compression
 When compressing images into VTFs using VTFEdit, developers have a variety of different compression formats to select from for the **Normal Format** and **Alpha Format**. Which of these is used is based on whether there is alpha (transparency) present in the source image. For details on each of the compression formats and guidelines on when each should be used, check out the **[Valve Developer Community wiki entry on VTFs](https://developer.valvesoftware.com/wiki/Valve_Texture_Format)**.  
 I'll quickly run through some of the compression methods here, along with their resulting file size (using the dneg_images_v3 killfeed file as sample).
-* **Source File .png: 174 KB | .tga: 2049 KB** (I ran the same test for both and got the same results, so source file format probably doesn't matter).  
-.png is a lossless compression format and .tga is an uncompressed image format. This essentially means there should be no quality difference between these, but if you want to be thorough then sourcing from an uncompressed image is probably better practice, though I personally just use .png.
-* **DXT5: 513 KB** This is a good general-purpose format, it has good compression and supports 8-bit alpha so transparent parts of images are fully supported.
-* **DXT3: 513 KB** I was interested in this as an alternative to DXT5 as it boasts the same compression but with 4-bit alpha, so it could be more efficient. However, that does not seem to be the case, so just follow the VDC guidelines and use DXT5 instead.
-* **DXT1: 257 KB** Same compression as DXT5, but no alpha. It is a good choice for TOTALLY non-transparent images, and is the Normal Format default for this reason.
-* **DXT1_ONEBITALPHA: 257 KB** Similar to DXT1, accept it has a binary alpha channel. Useful if you don't use the entire canvas for your image but have a fully opaque image; if you do have translucent parts of your image you may get strange results. Honestly an under-utilized compression method.
-* **BGRA8888 / ABGR8888: 2049 KB** In HUDs these two are interchangeable and both result in uncompressed file with 8-bit alpha. This could be desirable for extremely high quality images with full transparency, though I don't know of a real case of this being practical.
-  
+* **Source File .png: 174 KB | .tga: 2049 KB** (I tested both and got the same results, so source file format likely doesn't matter).  
+.png is a lossless compression format and .tga is an uncompressed image format. There should be no quality difference between these, but sourcing from an uncompressed image is probably better practice, though I personally just use .png.
+* **DXT5: 513 KB** - Compressed file with 8-bit alpha. Good general-purpose format as it is file-size efficient and supports full color and transparency, the Alpha Format default for this reason.
+* **DXT3: 513 KB** - Interesting alternative to DXT5 as its essentially the same except 4-bit alpha, so it could be more efficient. However, that does not seem to be the case, so just follow the VDC guidelines and use DXT5 instead.
+* **DXT1: 257 KB** - Compressed file, but no alpha. Useful for TOTALLY non-transparent images, and is the Normal Format default for this reason.
+* **DXT1_ONEBITALPHA: 257 KB** - Compressed file with binary alpha channel. Useful if you don't use the entire canvas for your image but have a fully opaque image; if you do have translucent parts of your image you may get strange results. Honestly an under-utilized compression method.
+* **BGRA8888 / ABGR8888: 2049 KB** - In HUDs these two are interchangeable. Both result in uncompressed file with 8-bit alpha. Could be desirable for extremely high quality images with full transparency, though I don't know of a real case of this being practical.
+* **BGRA888: 1537 KB** - Uncompressed file with no alpha. Could be useful for high quality images with no transparency, such as menu backgrounds.
+* **BGRA5551 / BGRX5551: 1025 KB** - Uncompressed file with 5-bit color channels (32 steps vs. 8-bit=256 steps) and binary alpha channel. So Sort of like an uncompressed equivalent of DXT1_ONEBITALPHA.
+* **BGRA4444: 1025 KB** - Uncompressed file with 4-bit color channels and a 4-bit alpha channel (16 steps). Desirable if you want uncompressed detail but don't mind losing some color depth.
+* **BGR565: 1025 KB** - Uncompressed file with no alpha channel, interestingly allocates 5-bits to red and blue channels (32 steps) and 6-bits to green (64 steps). Could be useful for high detail nature-themed menu backgrounds, where green color depth is more prevalent. This sounds really strange, but it is actually conceptually similar to the distribution of color receptors in human eyes, though eyes have a higher "bit" count.
+* **I88: 1025 KB** - Grayscale uncompressed file with 8-bit alpha. Useful if quality and transparency are really important but an image is black and white.
+* **I8: 512 KB** - Grayscale uncompressed file with no alpha. Useful for high quality opaque images, maybe like a black and white menu background.
+* **RGBA16161616/F: 4097 KB** - HDR file, basically the opposite of compression. Useless in HUDs and takes an absurd amount of file space. Please do not use this. 
+
 ## Animation-State Customizations
 ## Eliminating Unused Parameters
 ### Unused VMT Parameters
