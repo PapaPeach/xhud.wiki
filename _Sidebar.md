@@ -4,6 +4,7 @@
 * **[Making a Custom Resolution](https://github.com/PapaPeach/xhud/wiki/Making-a-Custom-Resolution)**
 * **[Frequently Asked Questions](https://github.com/PapaPeach/xhud/wiki/Frequently-Asked-Questions)**
 
+# For Developers:
 ## Tech Documentation
 * **Horizontal/Custom Health Bars**
 * **[Animation-State Customizations](https://github.com/PapaPeach/xhud/wiki/Animation-State-Customizations)**
