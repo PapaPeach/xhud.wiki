@@ -12,10 +12,11 @@ For example, the size of the materials folders in some common HUDs are:
 Xhud's materials folder is ~3.5MB, Xhud's total size is ~5MB. With similar levels of custom materials as all the above, excluding HexHud's more complex reliance on custom materials (included as an outlier).
 
 ## Appropriate Image Compression
-When compressing images into VTFs using VTFEdit, developers have a variety of different image formats to select from for the **Normal Format** and **Alpha Format**. Which of these is used is based on whether there is alpha (transparency) present in the source image. For details on each of the image formats and guidelines on when each should be used, check out the **[Valve Developer Community wiki entry on VTFs](https://developer.valvesoftware.com/wiki/Valve_Texture_Format)**.  
+When converting images into VTFs using VTFEdit, developers have a variety of different image data formats to select from for the **Normal Format** and **Alpha Format**. Which of these is used is based on whether there is alpha (transparency) present in the source image. For details on each image data format and guidelines on when each should be used, check out the **[Valve Developer Community wiki entry on VTFs](https://developer.valvesoftware.com/wiki/Valve_Texture_Format)**.  
+
 I'll quickly run through some of the compression methods here, along with their resulting file size (using the dneg_images_v3 killfeed file as sample).
-* **Source File .png: 174 KB | .tga: 2049 KB** (I tested both and got the same results, so source file format likely doesn't matter).  
-.png is a lossless compression format and .tga is an uncompressed image format. There should be no quality difference between these, but sourcing from an uncompressed image is probably better practice, though I personally just use .png.
+* **512x1024 Source .png: 174 KB | .tga: 2049 KB** (I tested both and got the same results, so source file format likely doesn't matter).  
+.png is a lossless compression format and .tga is an uncompressed image format. There should be no quality difference between these.
 * **DXT5: 513 KB** - Compressed file with 8-bit alpha. Good general-purpose format as it is file-size efficient and supports full color and transparency, the Alpha Format default for this reason.
 * **DXT3: 513 KB** - Interesting alternative to DXT5 as its essentially the same except 4-bit alpha, so it could be more efficient. However, that does not seem to be the case, so just follow the VDC guidelines and use DXT5 instead.
 * **DXT1: 257 KB** - Compressed file, but no alpha. Useful for TOTALLY non-transparent images, and is the Normal Format default for this reason.
@@ -29,6 +30,7 @@ I'll quickly run through some of the compression methods here, along with their 
 * **I8: 512 KB** - Grayscale uncompressed file with no alpha. Useful for high quality opaque images, maybe like a black and white menu background.
 * **A8: 512 KB** - Uncompressed file with no color channels (color defaults to black) and an 8-bit alpha channel. Useful for transparent viewmodel VTFs as it stores no unnecessary information and an uncompressed 1x1 image is more compact than the minimum size compressed file (4x4).
 * **RGBA16161616/F: 4097 KB** - HDR file, basically the opposite of compression. Useless in HUDs and takes an absurd amount of file space. Please do not use this.  
+
 Using the right compression method or image format for the task can reduce the size of a material with no perceivable loss in quality. For example, it would be pointless to use BGRA888 for a black and white image and would double the file size of said image. Meanwhile using DXT1 on an icon with complex transparency would result in an unusable material.  
 
 An actual example of misused image format would be the black and white killfeed icons present in many HUDs, including HypnotizeHud, HexHud, and PeachHud. These all use ABGR8888 image formats and as such, the 6 killfeed files take up 13.3 MB, while the killfeed icons contained in TF2 (that these files are edit from) use DXT5 image compression and take up only 2.5 MB across 6 files.
@@ -49,8 +51,6 @@ If you want to put a bit more thought into squeezing out every bit of file size 
 
 ## VMT Panels
 
-# Animation-State Customizations
-
 # Eliminating Unused Parameters
 Removing lines of text from files isn't the most immediate way to see file size improvements, but removing 1000 instances of 10-byte lines across 100 files comes out to around 1 MB. So it can certainly add up but it is a low return on investment.
 ### Removed .res controls that do almost almost nothing or literally nothing:
@@ -68,4 +68,6 @@ Removing lines of text from files isn't the most immediate way to see file size 
 
 ### Unused VMT Parameters
 * **[%keywords](https://developer.valvesoftware.com/wiki/%25keywords)** - Used to help with finding map materials in Hammer map editor, not custom HUDs.
+* **$no_fullbright** - Custom UI materials don't use lighting. Even if they did you would want fullbright to reduce unnecessary lighting calculations.
+* **$nolod** - Tells the game not to use lower quality versions of a material when appropriate. You aren't making lower LOD versions of your materials so this does nothing (for custom materials and a majority of UI elements).
 ### [Technical Documentation Disclaimer](https://github.com/PapaPeach/xhud/wiki#technical-documentation-disclaimer)
