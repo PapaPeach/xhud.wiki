@@ -8,5 +8,4 @@ If it is not there, then a more sure-fire way to locate it is by right-clicking 
 If you do not have a `custom` folder, you may have to create one.
 **You're Done.**
 ## Visual Demonstration:
-https://user-images.githubusercontent.com/56094487/213271978-d945e36e-ab39-4a91-81f3-61558cf21a2e.mp4
-
+![XhudInstall2023](https://user-images.githubusercontent.com/56094487/213289986-e2e44a0a-78a8-442d-93d0-1bf1690b7ea0.gif)
