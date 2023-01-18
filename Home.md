@@ -14,8 +14,10 @@ Since realizing the scientific impossibilities in that goal, the "U" was dropped
 Additionally, archiving these new techniques into a public and easily accessible place for the HUD development community has always been a priority; as such, using the information from this wiki and reverse engineering of their application in Xhud is encouraged, though proper accreditation is greatly appreciated.
 
 ## Technical Documentation Disclaimer
-I am not a computer scientist or software engineer, all my knowledge on the topics covered in this wiki come from Google, the Valve Developer Community wiki, and/or my own trial and error. As such, not everything written here may be the best, most efficient, or most accurate; I encourage you to use this wiki only as a resource and to do your own testing, I'd enthusiastically listen to any corrections or additional information.
+I am not a computer scientist or software engineer, all my knowledge on the topics covered in this wiki comes from Google, the Valve Developer Community wiki, and/or my own trial and error. As such, not everything written here may be the best, most efficient, or most accurate; I encourage you to use this wiki only as a resource and to do your own testing. I'd enthusiastically listen to any corrections or additional information.
 
 TODO:
-Horizontal healthbar info  
+Horizontal healthbar info 
+Update Animation State to cover log manipulation  
+Write page on log manipulation   
 Optimization techniques (minmode elements, vtf optimizations, multi-vmt vtfs, element removal, animation nullification)
