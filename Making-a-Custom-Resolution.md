@@ -17,7 +17,7 @@ I recommend keeping override.res open, or keeping it easily accessible, as you'l
 8. **Once in the map, join either team and select any class.** I recommend soldier because he has a health value that is a nice number, but it doesn't matter.
 9. **enter into console `sv_cheats 1` then subtract 1 from your current health (let's assume soldier) then enter into console `hurtme 199`, this will take you to 1hp.**
 10. **If your health bar is empty add 1 to the value for "HudPlayerHealth" until it no longer shows as empty, then go back 1 so the bar shows as empty at 1hp. If it shows a sliver, subtract 1 until the health bar is empty.** Now if you resupply your health bar should be full.  
-A helpful tip is that if you apply the "Dev Mode" customization, you can use the console command `hud_reloadscheme` to skip having to restart the game between edits (but you should disable this customization to protect other customizations once you are done editing).  
+You can use `hud_reloadscheme` to avoid having to restart TF2 after every edit.  
 
 ### Tournament Spectator Health Bars
 11. **Under the section "HealthIcon", copy the equation right of the equals sign and paste it into [Wolfram|Alpha](https://www.wolframalpha.com/), and fill in the value you got for "HudPlayerHealth"** Continuing the example of 2000x1125 resolution, the equation would look like:  
@@ -26,7 +26,7 @@ A helpful tip is that if you apply the "Dev Mode" customization, you can use the
 13. **Now join red team and select any class, then once the "Waiting For Players" time ends, enter `sv_cheats 1; noclip` into console. Then fly in the direction of the bendy-hallway, through the wall, into the white-grid-patterned (dev texture) room.**
 14. **Once in the dev textured room, enter `tf_bot_add 24; mp_tournament 1` into console. Then join spectator.** You should now see health bars for both teams on the left of the screen.
 15. **You should see buffed players' health bars filled with white whenever they are fully buffed. If there is empty space, increase the value under "HealthIcon" until they are full. If they are overfilled decrease the value under "HealthIcon".**  
-You can use `hud_reloadscheme` to avoid having to restart TF2 every edit if you've enabled Dev Mode, though buff-bars will disappear until they are reset (usually after ~30 seconds medics will cycle through their targets and reset buffs).  
+You can use `hud_reloadscheme` to avoid having to restart TF2 after every edit, though buff-bars will disappear until they are reset (usually after ~30 seconds medics will cycle through their targets and reset buffs).  
 **Do not close out of the map once figuring out this value, as you'll continue working in this file.**
 
 ### Target ID Health Bars
@@ -34,17 +34,7 @@ You can use `hud_reloadscheme` to avoid having to restart TF2 every edit if you'
 `198*(14/81)`  
 17. **Repeat step 5 and save your file.**
 18. **Cycle through spectate targets to someone who is being buffed.** It is fine if they are not being healed continuously, just as long as they reach full buff repeatedly.
-19. **You should see buffed player's health bars filled with blue whenever they are fully buffed. If there is empty space, increase the value under "SpectatorGUIHealth". If they are overfilled, reduce the value under "SpectatorGUIHealth".**
+19. **You should see buffed player's health bars filled with blue whenever they are fully buffed. If there is empty space, increase the value under "SpectatorGUIHealth". If they are overfilled, reduce the value under "SpectatorGUIHealth".**  
 As with previous files, you can use `hud_reloadscheme` to avoid having to restart TF2 every edit.  
-**You may now close out of TF2, as the upcoming steps do NOT get to avoid restarting TF2.**
-
-### Main Menu "Game" Button
-20. **Under the section "FindGameAnchor", follow the instructions in the file.** As noted in the file, there is no formula to get a close estimate for the value needed, you will need to guess and check I recommend first focusing on getting the button to appear on the screen, you can either start with some of the recommended guidelines, or add/subtract 200 until you see the button.  
-The aforementioned guidelines:  
-5:4 `r-410`  
-4:3 `r-440`  
-16:10 `r-570`  
-16:9 `r-665`  
-21:9 `TBD`  
 
 ### You are now done.
