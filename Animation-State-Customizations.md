@@ -1,3 +1,5 @@
+# THIS PAGE IS FOR ARCHIVAL PURPOSES AND ANIMATION CUSTOMIZATIONS ARE NO LONGER USED IN XHUD
+
 # Using Animation-States for In-Game Customizations
 A major development of Xhud is the implementation of an in-game customization menu, with very similar options to the more traditional / clunky #base customizations. This is accomplished by using the `testhudanim` command to call custom animations that manipulate the desired HUD elements to the customized state. Animation-state customization holds a few advantages and limitations compared to the traditional #base method, I'll discuss those and mitigation factors now to help you decide if this is something you should consider implementing.
 
