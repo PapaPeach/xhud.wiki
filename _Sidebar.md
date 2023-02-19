@@ -6,7 +6,9 @@
 
 ## Tech Documentation
 * **Horizontal/Custom Health Bars**
-* **[Log-Base Customizations](https://github.com/PapaPeach/xhud/wiki/Animation-State-Customizations)**
+* **[Log File Customizations](https://github.com/PapaPeach/xhud/wiki/Log-File-Customizations)**
+  * [Log-Base Implementation](https://github.com/PapaPeach/xhud/wiki/Log-File-Customizations#log-base-implementation)
+  * [Log-Write Implementation](https://github.com/PapaPeach/xhud/wiki/Log-File-Customizations#log-write-implementation)
 
 ## Optimization Documentation
 * **[FPS Optimization](https://github.com/PapaPeach/xhud/wiki/Game-Optimization)**
