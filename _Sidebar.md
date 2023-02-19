@@ -6,12 +6,7 @@
 
 ## Tech Documentation
 * **Horizontal/Custom Health Bars**
-* **[Animation-State Customizations](https://github.com/PapaPeach/xhud/wiki/Animation-State-Customizations)**
-  * [Precursor](https://github.com/PapaPeach/xhud/wiki/Animation-State-Customizations#using-animation-states-for-in-game-customizations)
-  * [Customization Set Up](https://github.com/PapaPeach/xhud/wiki/Animation-State-Customizations#setting-up-customizations)
-  * [Customization Saving](https://github.com/PapaPeach/xhud/wiki/Animation-State-Customizations#saving-customizations)
-  * [Customization Loading](https://github.com/PapaPeach/xhud/wiki/Animation-State-Customizations#loading-customizations)
-  * [File Overview](https://github.com/PapaPeach/xhud/wiki/Animation-State-Customizations#file-overview)
+* **[Log-Base Customizations](https://github.com/PapaPeach/xhud/wiki/Animation-State-Customizations)**
 
 ## Optimization Documentation
 * **[FPS Optimization](https://github.com/PapaPeach/xhud/wiki/Game-Optimization)**
