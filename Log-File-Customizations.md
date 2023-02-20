@@ -74,7 +74,7 @@ con_logfile cfg/xhud_customizations.txt
 Then we actually generate the HUD code. This uses a few tricks worth understanding.
 * The top line of every file usually names the file path, for example: `"Resource/UI/MainMenuOverride.res"`. Interestingly, the content of this line does not matter, it just needs to exist to be a valid file.
 * You can write multiple parameters on the same line as long as the format is ordered correctly, this is important as it means a single alias can contain all the values needed for customization code. This order is `parameter value parameter value...`
-* You do not need any quotation marks in HUD code. Quotation marks are only needed if the value of a parameter contains spaces, this is most notable in colors, as it simply means you'll need to create color definitions in you scheme, such as: `red` instead of `255 0 0 255`. Convinently you can not contain quotation marks in aliases and quotation marks will not appear from the `echo` command, which we use to print to our log file.
+* You do not need any quotation marks in HUD code. Quotation marks are only needed if the value of a parameter contains spaces. This is most notable in colors, as it simply means you'll need to create color definitions in you scheme, such as: `red` instead of `255 0 0 255`. Conveniently you can not contain quotation marks in aliases and quotation marks will not appear in output of the `echo` command, which we use to print to our log file.
 
 With that understood, the code for generating customization file replicates the required parts of usual HUD files being the file name, open bracket, and close bracket, then decompresses the user's selections to print the actual code. This looks like:
 ```
