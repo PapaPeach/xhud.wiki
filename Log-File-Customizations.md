@@ -12,7 +12,9 @@ I proceeded to expand upon JareteKing's [Basefile Script Integration](https://gi
 5. Reload HUD for changes to take effect.
 
 Note that steps 2-5 usually take place in one script and contain some extra setup commands for log files, for example the actual script might look more like:  
-`sixense_clear_bindings; sixense_write_bindings example.txt; con_timestamp 0; con_logfile cfg/example.txt; echo #base ../folder/override.res; con_logfile .x`
+```
+sixense_clear_bindings; sixense_write_bindings example.txt; con_timestamp 0; con_logfile cfg/example.txt; echo #base ../folder/override.res; con_logfile .x
+```
 
 In the case of Xhud's resolution selection, the main menu displays the selector panel upon initial install, where each button executes a command like the aforementioned one, with unique file paths to the respective resolution override. The initial display of the selector panel is simply done by having an overlay on the highest zpos of the main menu, which gets set to a visibility of 0 by each resolution override.
 
@@ -45,6 +47,74 @@ alias upperchat "echo upper left chat loaded;alias x_chatpos_dump echo upperchat
 alias lowerchat "echo lower left chat loaded;alias x_chatpos_dump echo lowerchat;alias x_chatpos_write echo HudChat{ypos r210}"
 ...
 ```
-
 ### Generating Customization Code
+With our needed aliases defined we then need a way to use them to generate HUD code. In the case of Xhud we do this through a selection panel on the main menu. Each selectable button has an associated **Customization Alias** that is executed when the button is pressed using the `command` parameter.  
+For example, the 9v9 Scoreboard customization button looks something like:
+```
+"Scoreboard9v9"
+{
+"ControlName"		"CExButton"
+...
+"Command"		"engine 9v9sb"
+"actionsignallevel"	"2"
+...
+}
+```
+Note that the alias `9v9sb` does not generate the HUD code yet, that is done when the user is done selecting customizations and presses the "Save Customizations" button. The reason we do this at the end is that we write all of the HUD code through a single execution of [xhud_generate.cfg](https://github.com/PapaPeach/xhud/blob/release/cfg/xhud_generate.cfg), and it would be inefficient to execute that with every selection as we have to reload the HUD for changes to take effect anyway.  
+Now to break down the contents of [xhud_generate.cfg](https://github.com/PapaPeach/xhud/blob/release/cfg/xhud_generate.cfg). We first clear the log file that stores our HUD code. We do this by clearing sixense bindings, then writing the blank binds to our log file; note that we specify it is a file with the extension ".txt" as files with the extension ".log" cannot be used as a base file. This looks like:
+```
+sixense_clear_bindings
+sixense_write_bindings xhud_customizations.txt
+```
+We then execute a couple commands to ensure the log file writes correctly and "open" the log file we will write our customization code to. This looks like:
+```
+con_timestamp 0
+con_logfile cfg/xhud_customizations.txt
+```
+Then we actually generate the HUD code. This uses a few tricks worth understanding.
+* The top line of every file usually names the file path, for example: `"Resource/UI/MainMenuOverride.res"`. Interestingly, the content of this line does not matter, it just needs to exist to be a valid file.
+* You can write multiple parameters on the same line as long as the format is ordered correctly, this is important as it means a single alias can contain all the values needed for customization code. This order is `parameter value parameter value...`
+* You do not need any quotation marks in HUD code. Quotation marks are only needed if the value of a parameter contains spaces, this is most notable in colors, as it simply means you'll need to create color definitions in you scheme, such as: `red` instead of `255 0 0 255`. Convinently you can not contain quotation marks in aliases and quotation marks will not appear from the `echo` command, which we use to print to our log file.
+
+With that understood, the code for generating customization file replicates the required parts of usual HUD files being the file name, open bracket, and close bracket, then decompresses the user's selections to print the actual code. This looks like:
+```
+echo "x"
+echo "{"
+x_scoreboard_write
+x_chatpos_write
+...
+echo "}"
+```
+Finally, we simply "close" the log file with:
+```
+con_logfile ""
+```
 ### Saving Customizations Selections
+The process of saving the user selections to nonvolatile memory is very similar to the process of generating the HUD code, just without the additional setup needed to satisfy the requirements for valid HUD files. Within [xhud_save.cfg](https://github.com/PapaPeach/xhud/blob/release/cfg/xhud_save.cfg), we first clear the log file we will store user selections in. This looks like:
+```
+sixense_clear_bindings
+sixense_write_bindings xhud_customizations_selection.txt
+```
+Next, we ensure the log file is written properly and "open" it. This looks like:
+```
+con_timestamp 0
+con_logfile cfg/xhud_customizations_selection.txt
+```
+Then, we print our **Customization Aliases** to the file for storage, calling our **Save Aliases** to do so. This looks like:
+```
+x_scoreboard_dump
+x_chatpos_dump
+...
+```
+Finally, we "close" our log file with:
+```
+con_logfile ""
+```
+### Tying It All Together
+After the user selects their desired customizations through the in-game menu, they press the "Save Customizations" button. This button does a few things in order to ensure that the customization system works properly. First it executes [xhud_save.cfg](https://github.com/PapaPeach/xhud/blob/release/cfg/xhud_save.cfg), then [xhud_generate.cfg](https://github.com/PapaPeach/xhud/blob/release/cfg/xhud_generate.cfg), these ensure that the user selection is saved and that the HUD code is generated. Then, it triggers a HUD reload so that the changes take effect. This is done in one command parameter and looks like:
+```
+...
+"Command"	"engine exec xhud_save; exec xhud_generate; hud_reloadscheme"
+...
+```
+Additionally, from [valve.rc](https://github.com/PapaPeach/xhud/blob/release/cfg/valve.rc) we execute [xhud.cfg](https://github.com/PapaPeach/xhud/blob/release/cfg/xhud.cfg) every time the game launches. Once everything is defined by xhud.cfg, it calls to execute the log file we store user selections in (xhud_customization_selections.txt), this loads the user's selections back into volatile memory for the user's convivence.
