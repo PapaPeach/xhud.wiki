@@ -8,7 +8,7 @@
 * **Horizontal/Custom Health Bars**
 * **[Log File Customizations](https://github.com/PapaPeach/xhud/wiki/Log-File-Customizations)**
   * [Log-Base Implementation](https://github.com/PapaPeach/xhud/wiki/Log-File-Customizations#log-base-implementation)
-  * [Log-Write Implementation](https://github.com/PapaPeach/xhud/wiki/Log-File-Customizations#log-write-implementation)
+  * [Direct Log Implementation](https://github.com/PapaPeach/xhud/wiki/Log-File-Customizations#direct-log-implementation)
 
 ## Optimization Documentation
 * **[FPS Optimization](https://github.com/PapaPeach/xhud/wiki/Game-Optimization)**
