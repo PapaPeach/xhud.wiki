@@ -118,3 +118,5 @@ After the user selects their desired customizations through the in-game menu, th
 ...
 ```
 Additionally, from [valve.rc](https://github.com/PapaPeach/xhud/blob/release/cfg/valve.rc) we execute [xhud.cfg](https://github.com/PapaPeach/xhud/blob/release/cfg/xhud.cfg) every time the game launches. Once everything is defined by xhud.cfg, it calls to execute the log file we store user selections in (xhud_customization_selections.txt), this loads the user's selections back into volatile memory for the user's convivence.
+
+### [Technical Documentation Disclaimer](https://github.com/PapaPeach/xhud/wiki#technical-documentation-disclaimer)
