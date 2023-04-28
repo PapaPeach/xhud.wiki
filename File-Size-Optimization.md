@@ -18,7 +18,8 @@ I'll quickly run through some of the compression methods here, along with their 
 * **512x1024 Source .png: 174 KB | .tga: 2049 KB** (I tested both and got the same results, so source file format likely doesn't matter).  
 .png is a lossless compression format and .tga is an uncompressed image format. There should be no quality difference between these.
 * **DXT5: 513 KB** - Compressed file with 8-bit alpha. Good general-purpose format as it is file-size efficient and supports full color and transparency, the Alpha Format default for this reason.
-* **DXT3: 513 KB** - Interesting alternative to DXT5 as its essentially the same except 4-bit alpha, so it could be more efficient. However, that does not seem to be the case, so just follow the VDC guidelines and use DXT5 instead.
+* **DXT3: 513 KB** - Interesting alternative to DXT5 as its essentially the same except 4-bit alpha, so it could be more efficient. However, that does not seem to be the case, so just follow the VDC guidelines and use DXT5 instead.  
+**Note:** Anecdotal evidence from JarateKing suggests that DXT3 may handle sharp changes in transparency better than DXT5, which handles gradual transparency changes better than DXT3.
 * **DXT1: 257 KB** - Compressed file, but no alpha. Useful for TOTALLY non-transparent images, and is the Normal Format default for this reason.
 * **DXT1_ONEBITALPHA: 257 KB** - Compressed file with binary alpha channel. Useful if you don't use the entire canvas for your image but have a fully opaque image; if you do have translucent parts of your image you may get strange results. Honestly an under-utilized compression method.
 * **BGRA8888 / ABGR8888: 2049 KB** - In HUDs these two are interchangeable. Both result in uncompressed file with 8-bit alpha. Could be desirable for extremely high quality images with full transparency, though I don't know of a real case of this being practical.
@@ -62,8 +63,9 @@ Removing lines of text from files isn't the most immediate way to see file size 
 * **Default** - Can be used on one button per screen to determine if pressing space or enter will trigger said element.
 
 ### Situationally removed .res controls:
-* **xpos / ypos** - These will default to 0 if removed (most of the time), so if something was located at `xpos 0` and `ypos 0` I would opt to remove these.
+* **xpos / ypos / zpos** - These will default to 0 if removed (most of the time), so if something was located at `xpos 0` and `ypos 0` I would opt to remove these.
 * **PaintBackgroundType** - This will default to 0 if removed (most of the time), so I would opt to remove this preferentially.
+* **TextAlignment + Wrap / CenterWrap** - "Wrap" forces text to be West-aligned and "CenterWrap" forces text to be center-aligned, so when either is used "TextAlignment" can be cut. 
 * **Entire elements** - Sometimes entire elements can be deleted instead of resorting to moving them out of the render area. This can also help reduce the number of things the game needs to load and can help with load times or stutters on particular screens.
 
 ### Unused VMT Parameters
