@@ -21,8 +21,16 @@ My commitment to this principal is also evident in my working alongside [Horse](
 
 There were decisions that needed to be made regarding efficient navigation. Because users of the HUD may have thousands of hours of using any other HUD, default included, in some cases we had to balance streamlining navigation while avoiding a learning curve to menu navigation. For example, on the loadout screen, the layout used by default and a majority of other HUDs places the character preview between the weapon and cosmetic equip columns. Technically speaking this slows down the user if they want to edit weapons **AND** cosmetics simultaneously, as the user's cursor needs to traverse the effective dead space of the character preview to edit the other column. However, because of the prominence of this layout and the infrequency that the loadout screen is interacted with, especially the cosmetic section, changing this layout would likely have introduced a learning curve that would have offset the minor efficiency improvement an optimized layout could offer.
 ## In-Game
-### Size & Position Priority
+**The governing principal of the in-game HUD is that information should be delivered to the user in the most efficient way possible, without distracting the user.**
+
+A mental scenario I think about when designing in-game elements is if I'm currently fighting an opponent, when do I need that information; while I'm fighting the opponent, before I take my next engagement, when I coordinate with my team next, etc.  
+An outline of information priority is here:
+1. **Ammo** - This determines how I behave in a fight. If I need to reload I'm going to focus solely on dodging while I reload my chance to win the fight.
+2. **Health** - This primarily determines my decision to commit to a fight or not. I should have enough health that I can commit to the entire length of winning the fight, or escape to gather the resources I need to recommit.
+3. **Team Status** - This determines how I coordinate fights with my team. Once a team decision is made, I need to manage the above two points for myself before I can coordinate with the team again.
+4. **Objective Status** - While the objective wins the game, you need to consider all of the above factors before concluding how you can best contribute to the objective.
 ### Color Use
+### Size & Position
 ### Font
 ## Customization
 ## Loading Screens
