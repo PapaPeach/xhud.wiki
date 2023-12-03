@@ -21,12 +21,14 @@ I'll quickly run through some of the compression methods here, along with their 
 * **DXT3: 513 KB** - Interesting alternative to DXT5 as its essentially the same except 4-bit alpha, so it could be more efficient. However, that does not seem to be the case, so just follow the VDC guidelines and use DXT5 instead.  
 **Note:** Anecdotal evidence from JarateKing suggests that DXT3 may handle sharp changes in transparency better than DXT5, which handles gradual transparency changes better than DXT3.
 * **DXT1: 257 KB** - Compressed file, but no alpha. Useful for TOTALLY non-transparent images, and is the Normal Format default for this reason.
-* **DXT1_ONEBITALPHA: 257 KB** - Compressed file with binary alpha channel. Useful if you don't use the entire canvas for your image but have a fully opaque image; if you do have translucent parts of your image you may get strange results. Honestly an under-utilized compression method.
+* **DXT1_ONEBITALPHA: 257 KB** - Compressed file with binary alpha channel.  
+**Note:** Doesn't seem to work in TF2.
 * **BGRA8888 / ABGR8888: 2049 KB** - In HUDs these two are interchangeable. Both result in uncompressed file with 8-bit alpha. Could be desirable for extremely high quality images with full transparency, though I don't know of a real case of this being practical.
 * **BGRA888: 1537 KB** - Uncompressed file with no alpha. Could be useful for high quality images with no transparency, such as menu backgrounds.
 * **BGRA5551 / BGRX5551: 1025 KB** - Uncompressed file with 5-bit color channels (32 steps vs. 8-bit=256 steps) and binary alpha channel. So Sort of like an uncompressed equivalent of DXT1_ONEBITALPHA.
 * **BGRA4444: 1025 KB** - Uncompressed file with 4-bit color channels and a 4-bit alpha channel (16 steps). Desirable if you want uncompressed detail but don't mind losing some color depth.
-* **BGR565: 1025 KB** - Uncompressed file with no alpha channel, interestingly allocates 5-bits to red and blue channels (32 steps) and 6-bits to green (64 steps). Could be useful for high detail nature-themed menu backgrounds, where green color depth is more prevalent. This sounds really strange, but it is actually conceptually similar to the distribution of color receptors in human eyes, though eyes have a higher "bit" count.
+* **BGR565: 1025 KB** - Uncompressed file with no alpha channel, interestingly allocates 5-bits to red and blue channels (32 steps) and 6-bits to green (64 steps). Sounds really strange, but it is actually conceptually similar to the distribution of color receptors in human eyes.  
+**Note:** Doesn't seem to work in TF2.
 * **IA88: 1025 KB** - Grayscale uncompressed file with 8-bit alpha. Useful if quality and transparency are really important but an image is black and white.
 * **I8: 512 KB** - Grayscale uncompressed file with no alpha. Useful for high quality opaque images, maybe like a black and white menu background.
 * **A8: 512 KB** - Uncompressed file with no color channels (color defaults to black) and an 8-bit alpha channel. Useful for transparent viewmodel VTFs as it stores no unnecessary information and an uncompressed 1x1 image is more compact than the minimum size compressed file (4x4).
