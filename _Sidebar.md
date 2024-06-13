@@ -9,6 +9,7 @@
 * **[Log File Customizations](https://github.com/PapaPeach/xhud/wiki/Log-File-Customizations)**
   * [Log-Base Implementation](https://github.com/PapaPeach/xhud/wiki/Log-File-Customizations#log-base-implementation)
   * [Direct Log Implementation](https://github.com/PapaPeach/xhud/wiki/Log-File-Customizations#direct-log-implementation)
+  * [Fixing Multithreading Compatibility](https://github.com/PapaPeach/xhud/wiki/Log-File-Customizations#fixing-multithreading-compatibility)
 
 ## Optimization Documentation
 * **[FPS Optimization](https://github.com/PapaPeach/xhud/wiki/Game-Optimization)**
