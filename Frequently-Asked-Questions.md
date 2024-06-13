@@ -5,13 +5,10 @@ Please check to see if your question is answered by any of these responses befor
 Click **[here](https://github.com/PapaPeach/xhud/wiki/How-To-Install)** to be redirected to the "How To Install" page.
 
 ## Where's my friends list?
-It is disabled due to Steam overlay doing its job better and it is a know cause of fps instability associated with friends coming online/offline. To reenable it, disable "Optimization Mode" using the button with a rocket icon on it and restart your game. The friends list should reappear and the rocket icon should be red, indicating the HUD is not fully optimized.
+It is disabled as a know cause of fps instability associated with friends coming online/offline. To reenable it, set the "Friends List" customization to "On" and save your customizations.
 
 ## Where's the little version of my character on my screen?
-It only shows when disguised as spy due to it consuming ~10-30fps, and being unessential outside of checking disguises. To enable it full time, disable "Optimization Mode" using the button with a rocket icon on it and restart your game. The 3D Player Model should reappear and the rocket icon should be red, indicating the HUD is not fully optimized.
-
-## Why doesn't the resolution select screen go away when I select a resolution?
-You've probably renamed the HUD to something that is unsupported. The way the HUD detects if you've selected a resolution relies on the folder being named `xhud-release`, `xhud-development`, or `xhud`.
+It only shows when disguised as spy to reduce visual clutter. To enable it full time, set the "Player Model" customization to "On" and save your customizations.
 
 ## My resolution is not an option, what do I do?
 I would recommend rounding down to the nearest supported resolution with the same aspect ratio. This will have the side effect of making health bars display as _slightly_ more full than they should, but it will hide that better than rounding up.  
