@@ -119,4 +119,15 @@ After the user selects their desired customizations through the in-game menu, th
 ```
 Additionally, from [valve.rc](https://github.com/PapaPeach/xhud/blob/release/cfg/valve.rc) we execute [xhud.cfg](https://github.com/PapaPeach/xhud/blob/release/cfg/xhud.cfg) every time the game launches. Once everything is defined by xhud.cfg, it calls to execute the log file we store user selections in (xhud_customization_selections.txt), this loads the user's selections back into volatile memory for the user's convivence.
 
+# Fixing Multithreading Compatibility
+For both Log-Base and Direct Log implementations, it is important to note that console output is **NOT** thread safe. Meaning, if multithreading is active commands executed one after the other wont always preserve their order. The effect of this is that if we try to save our customizations while the game is multithreaded, our customizations may degrade over repeated saves. A degraded save file will have multiple customization aliases on the same line and look something like:
+```
+command1
+command2 command3
+```
+In this example `command1` and `command2` will run as expected, but `command3` will not be run and on the next save `command3` will be lost from the save file entirely.
+
+Fortunately, the console command `mat_queue_mode` controls multithreading in TF2. By default it is set to `-1`, which automatically reverts TF2 to run on a single thread when on the main menu, and all reputable community configs keep this setting. Therefore, if we simply set our customization menu to only be accessible on the main menu, we wont encounter any issue with multithreading. If needed you can also force the user to use `mat_queue_mode -1` using valve.rc.  
+If you want users to be able to access the customizaion menu while in game, you can achieve this by having the button to access the customizations menu also apply `mat_queue_mode 0` to force TF2 to run on a single thread, then have the button to save the customizations reapply `mat_queue_mode -1` after all saving operations have been done.
+
 ### [Technical Documentation Disclaimer](https://github.com/PapaPeach/xhud/wiki#technical-documentation-disclaimer)
